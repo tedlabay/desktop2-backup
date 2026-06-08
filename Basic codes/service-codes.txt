@@ -1,0 +1,25 @@
+@Transactional
+    public void transfer(TransferRequest transferRequest)
+    {
+        Account from=accountRepository.findByAccountNumber(transferRequest.fromAccount)
+                .orElseThrow(()->new ResourceNotFoundException("Account not found"));
+
+        Account to=accountRepository.findByAccountNumber((transferRequest.toAccount))
+                .orElseThrow(()->new ResourceNotFoundException("Account not found"));
+
+       if(from.getBalance()<transferRequest.amount)
+       {
+           throw  new InsufficientBalanceException("Balance not sufficient");
+       }
+
+       from.setBalance(from.getBalance()-transferRequest.amount);
+       to.setBalance(to.getBalance()+transferRequest.amount);
+
+
+      Transaction txn=new Transaction();
+      txn.setFromAccount(transferRequest.fromAccount);
+      txn.setToAccount(transferRequest.toAccount);
+      txn.setAmount(transferRequest.amount);
+      txn.setTransactionType("TRANSFER");
+      transactionRepository.save(txn);
+    }

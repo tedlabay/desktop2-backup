@@ -1,0 +1,16 @@
+it used to nofile Enquiry access multiple application 
+step 1/t24/t24live/bnk/lib/ETMB/ ************upload jar file in MobaX*****************
+step2 /t24/t24live/jboss-eap-7.2/modules/com/temenos/t24/main/*************set jar name in model open using editor******************
+step3 jboss restart and kill
+     1.cd $JBOSS_HOME/bin
+     2.ps -ef | grep jboss
+     3.kill -9 28802  28652
+     4.nohup sh standalone.sh --server-config live.xml -b 0.0.0.0 > jboss.out &
+     5.ps -ef | grep jboss
+step 4 EB.API ***********THE EB.API id must be the name of SUBROUTINE SOURCE TYPE BASIC FULLY SECURIDE*************
+step 5 STANDARD.SELECTION ***********ID must be NOFILE.subroutine name 
+step 6 ENQUIRY ***************FILE.NAME set standard.selection id(NOFILE.subroutine name)***************
+
+
+
+

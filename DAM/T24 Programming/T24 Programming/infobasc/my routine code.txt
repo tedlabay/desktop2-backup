@@ -1,0 +1,40 @@
+FN.ACCOUNT='F.ACCOUNT'/FILE NAME
+F.ACCOUNT=''/PATH OF THE FILE
+CALL OPF(FN.ACCOUNT,F.ACCOUNT)//USED TO OPEN THE FILE
+CALL F.READ(FN.ACCOUNT/NAME OF FILE/,12345/KEY/,R.ACCOUNT/RECORD/,F.ACCOUNT/FILE PATH/,READ.ERROR/ErrorVariable/)/USED TO ACCESS/READ DYNAMIC ARRAY
+CALL F.READU(FN.ACCOUNT/NAME OF FILE/,12345/KEY/,R.ACCOUNT/RECORD/,F.ACCOUNT/FILE PATH/,READ.ERROR/ErrorVariable/)/USED READ WITH LOCK into DYNAMIC ARRAY
+TIRU<3>=TIRUWORK TIRU /FILE NAME
+
+ 1/KEY
+WHERE RECORD
+FOR the dimention array 
+CALL F.MATREAD(FN.NAME,12,R.ACCOUNT,SIZE,F.ACCOUNT,READ.ERROR)/dimention array 
+CALL F.MATREADU(FN.NAME,12,R.ACCOUNT,SIZE,F.ACCOUNT,READ.ERROR,'')/READ WITH LOCK into dimention array 
+                        CALL.STATIC.CACHE(FN.ACCOUNT,1234,R.ACCOUNT,READ.ERROR)This routine is used to read values into the STATIC.CACHE(it means transaction is allready done in memorie)
+write in to transaction cacth
+CALL F.WRITE(FN.ACCOUNT,12345/KEY/,R.ACCOUNT/Record/)/FOR DYNAMIC ARRAY
+CALL F.MATWRITE(FN.ACCOUNT,12345,R.ACCOUNT/Record/,SIZE)/FOR DIMENTION ARRAY
+CALL F.RELEASE(FN.ACCOUNT/FILE NAME/,123456/KEY/,F.ACCOUNT/FILE PATH/)/USED TO REMOVE FROM LOCK
+CALL F.DELETE(FN.ACCOUNT/FILE NAME,R.ACCOUNT/RECORD)/USED TO DELETE RECORD
+CDT - Calculates forward or previous date from a start date using the number of 
+days
+test.call=20251308
+******************************DATE APPLICATION*********************************
+CALL CDT('',test.call,'+5W') DATE API 
+CDD used to callculate the diffrence between date
+DAYS = ‘C’ 
+CURRDATE=20110303
+TRANSDATE=20110309 
+CALL CDD(‘’,CURRDATE,TRANSDATE,DAYS)
+********************************************************************************
+CALL Table.addOptionsField('GENDER','Female_Male',",")/radiobutton
+CALL Table.addYesNoField('sanction')/checkbox
+*******************add reserved filed*****************
+CALL Table.addReservedField('reserved')
+CALL Table.addField('reserved',t24string,Field_Noinput,'')
+****************************local reference*********************
+CALL Table.addlocalRefrenceField(nighbour)
+CALL Table.addField('reserved',t24string,Field_Noinput,'')
+
+
+ 

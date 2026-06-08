@@ -1,0 +1,9 @@
+@RestController
+@RequestMapping("/accounts")
+@RequiredArgsConstructor- for project lombok
+
+ @PostMapping
+    private Account createAccount(@RequestBody CreateAccountRequest req)
+    {
+        return accountService.createAccount(req);
+    }
